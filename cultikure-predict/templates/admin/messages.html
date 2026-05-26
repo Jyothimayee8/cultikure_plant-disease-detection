@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Messages | CultiKure</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f4f6f3;
+      color: #1a1a1a;
+      min-height: 100vh;
+    }
+
+    /* ── Top bar ── */
+    header {
+      background: #2d6a4f;
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 { font-size: 1.25rem; font-weight: 700; }
+    header span { font-size: 0.85rem; opacity: .8; }
+    header a { color: #b7e4c7; font-size: 0.85rem; text-decoration: none; }
+    header a:hover { text-decoration: underline; }
+
+    /* ── Layout ── */
+    main { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
+
+    .stats-bar {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .stat-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+      min-width: 140px;
+    }
+    .stat-card .number { font-size: 2rem; font-weight: 700; color: #2d6a4f; }
+    .stat-card .label  { font-size: 0.8rem; color: #666; margin-top: 2px; }
+
+    /* ── Flash messages ── */
+    .flashes { list-style: none; margin-bottom: 1rem; }
+    .flashes li {
+      padding: .7rem 1rem;
+      border-radius: 8px;
+      margin-bottom: .5rem;
+      font-size: .9rem;
+    }
+    .flashes .success { background: #d8f3dc; color: #1b4332; }
+    .flashes .error   { background: #ffe5e5; color: #7b1c1c; }
+
+    /* ── Table ── */
+    .table-wrap {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 1px 6px rgba(0,0,0,.08);
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead th {
+      background: #2d6a4f;
+      color: #fff;
+      text-align: left;
+      padding: .75rem 1rem;
+      font-size: .82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    tbody tr { border-bottom: 1px solid #eee; transition: background .15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #f8fdf9; }
+    tbody tr.unread { background: #f0faf4; }
+    td { padding: .75rem 1rem; font-size: .88rem; vertical-align: top; }
+
+    .badge-unread {
+      display: inline-block;
+      background: #52b788;
+      color: #fff;
+      font-size: .7rem;
+      padding: .15rem .5rem;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-left: .4rem;
+      vertical-align: middle;
+    }
+
+    .msg-text {
+      max-width: 320px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #444;
+      font-size: .85rem;
+    }
+
+    .actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: .35rem .75rem;
+      border-radius: 6px;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+    }
+    .btn-read   { background: #d8f3dc; color: #1b4332; }
+    .btn-delete { background: #ffe5e5; color: #7b1c1c; }
+    .btn:hover  { opacity: .85; }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #888;
+    }
+    .empty-state svg { width: 48px; opacity: .4; margin-bottom: 1rem; }
+
+    /* ── Date ── */
+    .date-cell { white-space: nowrap; color: #777; font-size: .8rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📬 CultiKure — Admin Messages</h1>
+  <div>
+    <span>Logged in as <strong>{{ user.username }}</strong></span>
+    &nbsp;·&nbsp;
+    <a href="{{ url_for('home_page') }}">← Back to site</a>
+  </div>
+</header>
+
+<main>
+
+  {# Flash messages #}
+  {% with flash_messages = get_flashed_messages(with_categories=true) %}
+    {% if flash_messages %}
+      <ul class="flashes">
+        {% for cat, msg in flash_messages %}
+          <li class="{{ cat }}">{{ msg }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  {# Stats #}
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="number">{{ contact_messages|length }}</div>
+      <div class="label">Total messages</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">{{ unread }}</div>
+      <div class="label">Unread</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">{{ contact_messages|length - unread }}</div>
+      <div class="label">Read</div>
+    </div>
+  </div>
+
+  {# Table #}
+  <div class="table-wrap">
+    {% if contact_messages %}
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Subject</th>
+          <th>Message</th>
+          <th>Received</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for msg in contact_messages %}
+        <tr class="{{ 'unread' if not msg.is_read else '' }}">
+          <td>{{ msg.id }}</td>
+          <td>
+            {{ msg.name }}
+            {% if not msg.is_read %}<span class="badge-unread">New</span>{% endif %}
+          </td>
+          <td><a href="mailto:{{ msg.email }}">{{ msg.email }}</a></td>
+          <td>{{ msg.subject }}</td>
+          <td><div class="msg-text">{{ msg.message }}</div></td>
+          <td class="date-cell">{{ msg.sent_at.strftime('%d %b %Y %H:%M') }}</td>
+          <td>
+            <div class="actions">
+              {% if not msg.is_read %}
+              <form method="POST"
+                    action="{{ url_for('admin_mark_read', msg_id=msg.id) }}">
+                <button class="btn btn-read" type="submit">✓ Mark read</button>
+              </form>
+              {% endif %}
+              <form method="POST"
+                    action="{{ url_for('admin_delete_message', msg_id=msg.id) }}"
+                    onsubmit="return confirm('Delete this message?');">
+                <button class="btn btn-delete" type="submit">🗑 Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+      </svg>
+      <p>No messages yet.</p>
+    </div>
+    {% endif %}
+  </div>
+
+</main>
+</body>
+</html>

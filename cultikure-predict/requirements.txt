@@ -1,0 +1,31 @@
+# CultiKure — Python dependencies
+# Install with:  pip install -r requirements.txt
+
+# ── Web framework ─────────────────────────────────────────────────────────────
+flask>=3.0.0
+
+# ── Database ──────────────────────────────────────────────────────────────────
+flask-sqlalchemy>=3.1.0        # ORM
+psycopg2-binary>=2.9.9         # PostgreSQL driver
+flask-bcrypt>=1.0.1            # Password hashing
+
+# ── ML / vision ───────────────────────────────────────────────────────────────
+torch>=2.2.0
+torchvision>=0.17.0
+numpy>=1.26.0
+
+# ── Image handling ────────────────────────────────────────────────────────────
+pillow>=10.3.0
+pillow-avif-plugin>=1.4.3
+
+# ── Data ──────────────────────────────────────────────────────────────────────
+pandas>=2.2.0
+
+# ── HTTP ──────────────────────────────────────────────────────────────────────
+requests>=2.31.0
+
+# ── Config / env ──────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+
+# ── Production WSGI server ────────────────────────────────────────────────────
+gunicorn>=22.0.0

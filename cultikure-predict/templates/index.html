@@ -1,0 +1,472 @@
+{% extends 'base.html' %}
+{% block pagetitle %}AI Engine — CultiKure{% endblock %}
+
+{% block body %}
+<style>
+    .upload-section { padding: 60px 0; }
+
+    .upload-hero {
+        text-align: center;
+        margin-bottom: 48px;
+    }
+
+    .upload-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 48px;
+        box-shadow: var(--shadow-md);
+        max-width: 540px;
+        margin: 0 auto;
+    }
+
+    /* ─── 5-IMAGE CAROUSEL SLIDER ─── */
+    .slider-container {
+        width: 100%;
+        overflow: hidden;
+        border-radius: 16px;
+        margin-bottom: 24px;
+        position: relative;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .slider-track {
+        display: flex;
+        width: 500%; 
+        animation: slide 20s infinite ease-in-out;
+    }
+
+    .slider-track img {
+        width: 20%; 
+        height: 200px;
+        object-fit: cover;
+    }
+
+    @keyframes slide {
+        0%, 15% { transform: translateX(0); }
+        20%, 35% { transform: translateX(-20%); }
+        40%, 55% { transform: translateX(-40%); }
+        60%, 75% { transform: translateX(-60%); }
+        80%, 95% { transform: translateX(-80%); }
+        100% { transform: translateX(0); }
+    }
+
+    /* ─── DROP ZONE ─── */
+    .drop-zone {
+        border: 2px dashed var(--border);
+        border-radius: 18px;
+        padding: 50px 30px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: var(--cream);
+        position: relative;
+    }
+
+    .drop-zone:hover, .drop-zone.drag-over {
+        border-color: var(--green-light);
+        background: rgba(45,158,87,0.04);
+    }
+
+    .drop-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+        display: block;
+    }
+
+    .drop-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--green-deep);
+        margin-bottom: 6px;
+    }
+
+    .drop-sub {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 18px;
+    }
+
+    .file-btn {
+        background: var(--green-deep);
+        color: white;
+        padding: 10px 24px;
+        border-radius: 100px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: inline-block;
+    }
+
+    .file-btn:hover {
+        background: var(--green-mid);
+        transform: translateY(-1px);
+    }
+
+    #actual-btn { display: none; }
+
+    .preview-wrap {
+        display: none;
+        text-align: center;
+        margin: 16px 0;
+    }
+
+    .preview-wrap img {
+        max-width: 100%;
+        max-height: 220px;
+        border-radius: 12px;
+        object-fit: cover;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .file-name-display {
+        margin-top: 12px;
+        font-size: 0.85rem;
+        color: var(--green-mid);
+        font-weight: 600;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+        color: white;
+        border: none;
+        border-radius: 14px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: all 0.25s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(26,107,58,0.35);
+    }
+
+    .submit-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    /* ─── INFO CARDS & SEQUENTIAL 9-GRID PANELS ─── */
+    .info-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .info-card-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--green-deep);
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .crop-panel-wrapper {
+        position: relative;
+        height: 230px; 
+        margin-bottom: 10px;
+    }
+
+    .crop-panel {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 8px;
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+    }
+
+    /* Timeline Sequencer Loop: 6 pages * 3 seconds = 18s total cycle */
+    .p1 { animation: displayPage1 18s infinite ease-in-out; }
+    .p2 { animation: displayPage2 18s infinite ease-in-out; }
+    .p3 { animation: displayPage3 18s infinite ease-in-out; }
+    .p4 { animation: displayPage4 18s infinite ease-in-out; }
+    .p5 { animation: displayPage5 18s infinite ease-in-out; }
+    .p6 { animation: displayPage6 18s infinite ease-in-out; }
+
+    @keyframes displayPage1 {
+        0%, 14% { opacity: 1; visibility: visible; pointer-events: auto; }
+        16%, 100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    @keyframes displayPage2 {
+        0%, 14% { opacity: 0; visibility: hidden; pointer-events: none; }
+        16%, 31% { opacity: 1; visibility: visible; pointer-events: auto; }
+        33%, 100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    @keyframes displayPage3 {
+        0%, 31% { opacity: 0; visibility: hidden; pointer-events: none; }
+        33%, 48% { opacity: 1; visibility: visible; pointer-events: auto; }
+        50%, 100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    @keyframes displayPage4 {
+        0%, 48% { opacity: 0; visibility: hidden; pointer-events: none; }
+        50%, 64% { opacity: 1; visibility: visible; pointer-events: auto; }
+        66%, 100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    @keyframes displayPage5 {
+        0%, 64% { opacity: 0; visibility: hidden; pointer-events: none; }
+        66%, 81% { opacity: 1; visibility: visible; pointer-events: auto; }
+        83%, 100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    @keyframes displayPage6 {
+        0%, 81% { opacity: 0; visibility: hidden; pointer-events: none; }
+        83%, 98% { opacity: 1; visibility: visible; pointer-events: auto; }
+        100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+
+    .crop-chip {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        background: var(--cream);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 6px 2px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--green-deep);
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .crop-chip span {
+        font-size: 1.3rem;
+    }
+
+    .loading-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(254,253,248,0.9);
+        z-index: 9999;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .spinner {
+        width: 52px;
+        height: 52px;
+        border: 4px solid var(--border);
+        border-top-color: var(--green-light);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-text {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--green-deep);
+    }
+
+    .loading-sub { font-size: 0.88rem; color: var(--muted); }
+</style>
+
+<!-- Loading overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Analyzing your plant...</div>
+    <div class="loading-sub">Our AI is processing the leaf image</div>
+</div>
+
+<div class="upload-section">
+    <div class="container">
+
+        {% if not model_ready %}
+        <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:16px 22px;margin-bottom:28px;display:flex;align-items:center;gap:14px;">
+            <span style="font-size:1.6rem;">⚠️</span>
+            <div>
+                <strong style="color:#991b1b;font-size:0.95rem;">AI Model Not Loaded</strong>
+                <p style="color:#b91c1c;font-size:0.85rem;margin:4px 0 0;">
+                    The prediction model (<code>trained_model.pth</code>) is missing or failed to load.
+                    Place it in the project root and restart the server to enable AI diagnosis.
+                </p>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="upload-hero">
+            <div class="tag-pill mb-3">🔬 AI Diagnosis</div>
+            <h1 class="page-title" style="font-weight: 800; font-size: 2.5rem; color: var(--green-deep);">Plant Disease Detector</h1>
+            <p class="page-subtitle">Upload a photo of your plant's leaf and get an instant AI diagnosis with treatment steps.</p>
+        </div>
+
+        <div class="row g-4 align-items-start justify-content-center">
+            <div class="col-lg-5">
+                <div class="upload-card">
+                    
+                
+
+                    <form action="/submit" method="POST" enctype="multipart/form-data" id="uploadForm">
+                        <div class="drop-zone" id="dropZone" onclick="document.getElementById('actual-btn').click()">
+                            <input type="file" id="actual-btn" name="image" accept="image/*" required>
+                            <span class="drop-icon">📸</span>
+                            <div class="drop-title">Drop your leaf image here</div>
+                            <div class="drop-sub">Supports JPG, PNG, WEBP, AVIF</div>
+                            <div class="file-btn">Choose File</div>
+                        </div>
+
+                        <div class="preview-wrap" id="previewWrap">
+                            <img id="previewImg" src="" alt="Preview">
+                        </div>
+
+                        <div class="file-name-display" id="fileNameDisplay">
+                            <i class="fa fa-check-circle" style="color:var(--green-light)"></i>
+                            <span id="fileName"></span>
+                        </div>
+
+                        <button type="submit" class="submit-btn" id="submitBtn" disabled>
+                            <i class="fa fa-magnifying-glass"></i> Analyze Disease
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <!-- Fruits Division (50 Varieties / 6 Sliding Grid Pages) -->
+                <div class="info-card mb-4">
+                    <div class="info-card-title">🍓 Supported Fruits (50)</div>
+                    <div class="crop-panel-wrapper">
+                        <div class="crop-panel p1">
+                            <div class="crop-chip"><span>🍎</span>Apple</div><div class="crop-chip"><span>🍌</span>Banana</div><div class="crop-chip"><span>🍇</span>Grape</div>
+                            <div class="crop-chip"><span>🍓</span>Strawberry</div><div class="crop-chip"><span>🍑</span>Peach</div><div class="crop-chip"><span>🍒</span>Cherry</div>
+                            <div class="crop-chip"><span>🥭</span>Mango</div><div class="crop-chip"><span>🍊</span>Orange</div><div class="crop-chip"><span>🍉</span>Watermelon</div>
+                        </div>
+                        <div class="crop-panel p2">
+                            <div class="crop-chip"><span>🍋</span>Lemon</div><div class="crop-chip"><span>🍍</span>Pineapple</div><div class="crop-chip"><span>🍐</span>Pear</div>
+                            <div class="crop-chip"><span>🥝</span>Kiwi</div><div class="crop-chip"><span>🫐</span>Blueberry</div><div class="crop-chip"><span>🍈</span>Melon</div>
+                            <div class="crop-chip"><span>🥑</span>Avocado</div><div class="crop-chip"><span>🥥</span>Coconut</div><div class="crop-chip"><span>🫘</span>Vanilla</div>
+                        </div>
+                        <div class="crop-panel p3">
+                            <div class="crop-chip"><span>🍅</span>Tamarillo</div><div class="crop-chip"><span>🍇</span>Blackberry</div><div class="crop-chip"><span>🍒</span>Raspberry</div>
+                            <div class="crop-chip"><span>🍋</span>Lime</div><div class="crop-chip"><span>🍊</span>Tangerine</div><div class="crop-chip"><span>🥭</span>Papaya</div>
+                            <div class="crop-chip"><span>🍈</span>Cantaloupe</div><div class="crop-chip"><span>🍑</span>Apricot</div><div class="crop-chip"><span>🍒</span>Plum</div>
+                        </div>
+                        <div class="crop-panel p4">
+                            <div class="crop-chip"><span>🍎</span>Pomegranate</div><div class="crop-chip"><span>🍌</span>Fig</div><div class="crop-chip"><span>🌴</span>Date</div>
+                            <div class="crop-chip"><span>🥭</span>Guava</div><div class="crop-chip"><span>🌵</span>Dragonfruit</div><div class="crop-chip"><span>🍇</span>Currant</div>
+                            <div class="crop-chip"><span>🥭</span>Persimmon</div><div class="crop-chip"><span>🍒</span>Lychee</div><div class="crop-chip"><span>🍊</span>Grapefruit</div>
+                        </div>
+                        <div class="crop-panel p5">
+                            <div class="crop-chip"><span>🥭</span>Passion</div><div class="crop-chip"><span>🍈</span>Honeydew</div><div class="crop-chip"><span>🍒</span>Cranberry</div>
+                            <div class="crop-chip"><span>🍏</span>Green Apple</div><div class="crop-chip"><span>🍊</span>Kumquat</div><div class="crop-chip"><span>🍒</span>Elderberry</div>
+                            <div class="crop-chip"><span>🍇</span>Gooseberry</div><div class="crop-chip"><span>🥭</span>Jackfruit</div><div class="crop-chip"><span>🥭</span>Durian</div>
+                        </div>
+                        <div class="crop-panel p6">
+                            <div class="crop-chip"><span>🍒</span>Mulberry</div><div class="crop-chip"><span>🥭</span>Rambutan</div><div class="crop-chip"><span>🍊</span>Pomelo</div>
+                            <div class="crop-chip"><span>🍒</span>Boysenberry</div><div class="crop-chip"><span>🍋</span>Citron</div><div class="crop-chip"><span>🥭</span>Starfruit</div>
+                            <div class="crop-chip"><span>🍏</span>Quince</div><div class="crop-chip"><span>🍉</span>Guana</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vegetables Division (50 Varieties / 6 Sliding Grid Pages) -->
+                <div class="info-card">
+                    <div class="info-card-title">🥦 Supported Veggies (50)</div>
+                    <div class="crop-panel-wrapper">
+                        <div class="crop-panel p1">
+                            <div class="crop-chip"><span>🍅</span>Tomato</div><div class="crop-chip"><span>🥔</span>Potato</div><div class="crop-chip"><span>🌽</span>Corn</div>
+                            <div class="crop-chip"><span>🌶️</span>Pepper</div><div class="crop-chip"><span>🌿</span>Squash</div><div class="crop-chip"><span>🥦</span>Broccoli</div>
+                            <div class="crop-chip"><span>🥬</span>Lettuce</div><div class="crop-chip"><span>🥕</span>Carrot</div><div class="crop-chip"><span>🧅</span>Onion</div>
+                        </div>
+                        <div class="crop-panel p2">
+                            <div class="crop-chip"><span>🧄</span>Garlic</div><div class="crop-chip"><span>🥒</span>Cucumber</div><div class="crop-chip"><span>🍆</span>Eggplant</div>
+                            <div class="crop-chip"><span>🌱</span>Spinach</div><div class="crop-chip"><span>🪵</span>Cassava</div><div class="crop-chip"><span>🥔</span>Yam</div>
+                            <div class="crop-chip"><span>🥦</span>Cauliflower</div><div class="crop-chip"><span>🌱</span>Cabbage</div><div class="crop-chip"><span>🫛</span>Peas</div>
+                        </div>
+                        <div class="crop-panel p3">
+                            <div class="crop-chip"><span>🌿</span>Celery</div><div class="crop-chip"><span>🌾</span>Asparagus</div><div class="crop-chip"><span>🍠</span>Sweet Pot.</div>
+                            <div class="crop-chip"><span>🥕</span>Radish</div><div class="crop-chip"><span>🧅</span>Leek</div><div class="crop-chip"><span>🌿</span>Kale</div>
+                            <div class="crop-chip"><span>🌱</span>Zucchini</div><div class="crop-chip"><span>🫛</span>Green Bean</div><div class="crop-chip"><span>🌿</span>Okra</div>
+                        </div>
+                        <div class="crop-panel p4">
+                            <div class="crop-chip"><span>🥔</span>Beetroot</div><div class="crop-chip"><span>🥕</span>Turnip</div><div class="crop-chip"><span>🍠</span>Taro</div>
+                            <div class="crop-chip"><span>🌿</span>Artichoke</div><div class="crop-chip"><span>🧅</span>Shallot</div><div class="crop-chip"><span>🌿</span>Chard</div>
+                            <div class="crop-chip"><span>🌱</span>Arugula</div><div class="crop-chip"><span>🍄</span>Mushroom</div><div class="crop-chip"><span>🌿</span>Pumpkin</div>
+                        </div>
+                        <div class="crop-panel p5">
+                            <div class="crop-chip"><span>🌱</span>Bok Choy</div><div class="crop-chip"><span>🥕</span>Parsnip</div><div class="crop-chip"><span>🌿</span>Fennel</div>
+                            <div class="crop-chip"><span>🥔</span>Ginger</div><div class="crop-chip"><span>🌾</span>Bamboo</div><div class="crop-chip"><span>🌿</span>Watercress</div>
+                            <div class="crop-chip"><span>🌱</span>Endive</div><div class="crop-chip"><span>🌿</span>Rhubarb</div><div class="crop-chip"><span>🥔</span>Jicama</div>
+                        </div>
+                        <div class="crop-panel p6">
+                            <div class="crop-chip"><span>🧅</span>Chives</div><div class="crop-chip"><span>🌿</span>Mustard</div><div class="crop-chip"><span>🌱</span>Collard</div>
+                            <div class="crop-chip"><span>🥕</span>Rutabaga</div><div class="crop-chip"><span>🌿</span>Kohlrabi</div><div class="crop-chip"><span>🥔</span>Horseradish</div>
+                            <div class="crop-chip"><span>🫛</span>Chickpea</div><div class="crop-chip"><span>🫛</span>Lentil</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const input = document.getElementById('actual-btn');
+    const previewWrap = document.getElementById('previewWrap');
+    const previewImg = document.getElementById('previewImg');
+    const fileNameDisplay = document.getElementById('fileNameDisplay');
+    const fileName = document.getElementById('fileName');
+    const submitBtn = document.getElementById('submitBtn');
+    const dropZone = document.getElementById('dropZone');
+    const form = document.getElementById('uploadForm');
+
+    input.addEventListener('change', function() {
+        if (this.files && this.files[0]) {
+            const file = this.files[0];
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImg.src = e.target.result;
+                previewWrap.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+            fileName.textContent = file.name;
+            fileNameDisplay.style.display = 'flex';
+            submitBtn.disabled = false;
+        }
+    });
+
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            input.files = files;
+            input.dispatchEvent(new Event('change'));
+        }
+    });
+
+    form.addEventListener('submit', () => {
+        document.getElementById('loadingOverlay').style.display = 'flex';
+    });
+</script>
+{% endblock %}

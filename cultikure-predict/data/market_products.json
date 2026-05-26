@@ -1,0 +1,515 @@
+[
+    {
+        "fruit": "Apple",
+        "name": "Katyayani Mancozeb 75% WP",
+        "type": "supplement",
+        "disease": "Apple Scab & Powdery Mildew",
+        "search_term": "Mancozeb 75 WP Fungicide",
+        "image_url": "/static/images/supplements/s1.jpg",
+        "buy_link": "https://www.katyayaniorganics.com/product/k-zeb-mancozeb-75-wp-fungicide/?srsltid=AfmBOorS_3_8M0-CMFta5asJZxWCez_fPPRLvlAWd3WGrxH5jf98yA4L"
+    },
+    {
+        "fruit": "Banana",
+        "name": "IFFCO NPK 13-0-45 (Potassium Nitrate)",
+        "type": "fertilizer",
+        "disease": "Potassium Deficiency & Small Fruit Size",
+        "search_term": "NPK 13 0 45 Fertilizer",
+        "image_url": "/static/images/supplements/s2.jpg",
+        "buy_link": "https://agribegri.com/products/npk-13045-potassium-nitrate-water-soluble-fertilizer-100--water-soluble.php?utm_source=google&utm_medium=cpc&utm_campaign=General_16_Rest_Std_16%2F04%2F25&utm_term=&utm_campaign=General_16_Rest_Std_16%2F04%2F25&utm_source=adwords&utm_medium=ppc&hsa_acc=7428009962&hsa_cam=17668524651&hsa_grp=178407176055&hsa_ad=746680645391&hsa_src=g&hsa_tgt=pla-2466059693263&hsa_kw=&hsa_mt=&hsa_net=adwords&hsa_ver=3&gad_source=1&gad_campaignid=22442828319&gclid=Cj0KCQjww8rQBhDjARIsAE43KPOyI-W_0xH1j-7QQdnq0m6q-8bWV0wLXXvtyeIR0-p3-FxFikBvMDwaAg7BEALw_wcB"
+    },
+    {
+        "fruit": "Grape",
+        "name": "UPL Saaf Fungicide (Carbendazim + Mancozeb)",
+        "type": "supplement",
+        "disease": "Downy Mildew & Anthracnose",
+        "search_term": "Saaf Fungicide",
+        "image_url": "/static/images/supplements/s3.jpg",
+        "buy_link": "https://agribegri.com/products/upl-saaf-carbendazim-12--mancozeb-63-wp-fungicide.php?utm_source=google&utm_medium=pmax&utm_campaign=Standard%20Shopping%20Campaign%2027/09/2024&utm_term=&utm_campaign=Standard%20Shopping%20Campaign%2027/09/2024&utm_source=adwords&utm_medium=ppc&hsa_acc=7428009962&hsa_cam=17668524651&hsa_grp=187794509666&hsa_ad=782928619126&hsa_src=g&hsa_tgt=pla-2476428444220&hsa_kw=&hsa_mt=&hsa_net=adwords&hsa_ver=3&gad_source=1&gad_campaignid=21758663734&gclid=Cj0KCQjww8rQBhDjARIsAE43KPNxENpq15CUDzRG2p960LF1XuRRTm9ov6eSDgGMQ7Vup3y_7hvjMeMaAsEoEALw_wcB"
+    },
+    {
+        "fruit": "Strawberry",
+        "name": "Organic Bone Meal Powder",
+        "type": "fertilizer",
+        "disease": "Phosphorus Deficiency (Poor Root & Bloom)",
+        "search_term": "Organic Bone Meal Fertilizer",
+        "image_url": "/static/images/supplements/s4.jpg",
+        "buy_link": "https://agribegri.com/products/shop-cropkraft-bone-meal-organic-fertilizer-online.php?utm_source=google&utm_medium=cpc&utm_campaign=General_16_Rest_Std_16%2F04%2F25&utm_term=&utm_campaign=General_16_Rest_Std_16%2F04%2F25&utm_source=adwords&utm_medium=ppc&hsa_acc=7428009962&hsa_cam=17668524651&hsa_grp=177451734865&hsa_ad=746569288542&hsa_src=g&hsa_tgt=pla-2412849485202&hsa_kw=&hsa_mt=&hsa_net=adwords&hsa_ver=3&gad_source=1&gad_campaignid=22442828319&gclid=Cj0KCQjww8rQBhDjARIsAE43KPOO1J9IwaceH-9HPz6hNjS6s63FscP3zfr5poFSFg0uNTaukvOtYhwaAnbEEALw_wcB"
+    },
+    {
+        "fruit": "Peach",
+        "name": "Copper Oxychloride 50% WP",
+        "type": "supplement",
+        "disease": "Peach Leaf Curl & Shot Hole",
+        "search_term": "Copper Oxychloride Fungicide",
+        "image_url": "/static/images/supplements/s5.jpg",
+        "buy_link": "https://agribegri.com/products/buy-tata-rallis-blitox-copper-oxychloride-50--wp--agribegricom.php?utm_source=google&utm_medium=pmax&utm_campaign=Standard%20Shopping%20Campaign%2027/09/2024&utm_term=&utm_campaign=Standard%20Shopping%20Campaign%2027/09/2024&utm_source=adwords&utm_medium=ppc&hsa_acc=7428009962&hsa_cam=17668524651&hsa_grp=187794509666&hsa_ad=782928619126&hsa_src=g&hsa_tgt=pla-2476428444220&hsa_kw=&hsa_mt=&hsa_net=adwords&hsa_ver=3&gad_source=1&gad_campaignid=21758663734&gclid=Cj0KCQjww8rQBhDjARIsAE43KPOsuPdZqucvHXx1MMH_ps55KmSRzRxFxIvscKbyeU4t8K9dpYwN3hkaApaLEALw_wcB"
+    },
+    {
+        "fruit": "Cherry",
+        "name": "Cold Pressed Neem Oil Extract",
+        "type": "supplement",
+        "disease": "Black Cherry Aphids",
+        "search_term": "Cold Pressed Neem Oil for Plants",
+        "image_url": "/static/images/supplements/s6.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Mango",
+        "name": "Imidacloprid 17.8% SL Insecticide",
+        "type": "supplement",
+        "disease": "Mango Hoppers & Mealybugs",
+        "search_term": "Imidacloprid Insecticide for plants",
+        "image_url": "/static/images/supplements/s7.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Orange",
+        "name": "Agromin Max Micronutrient Fertilizer",
+        "type": "fertilizer",
+        "disease": "Zinc & Iron Deficiency (Yellowing Leaves)",
+        "search_term": "Agromin Max Spray",
+        "image_url": "/static/images/supplements/s8.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Watermelon",
+        "name": "Bayer Aliette Fungicide",
+        "type": "supplement",
+        "disease": "Fruit Rot & Downy Mildew",
+        "search_term": "Bayer Aliette Fungicide",
+        "image_url": "/static/images/supplements/s9.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Lemon",
+        "name": "Seaweed Extract (Biovita Liquid)",
+        "type": "fertilizer",
+        "disease": "Slow Growth & Environmental Stress",
+        "search_term": "Biovita Seaweed Extract",
+        "image_url": "/static/images/supplements/s10.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Pineapple",
+        "name": "Epsom Salt (Magnesium Sulphate)",
+        "type": "fertilizer",
+        "disease": "Magnesium Chlorosis (Yellow veins)",
+        "search_term": "Agricultural Epsom Salt",
+        "image_url": "/static/images/supplements/s11.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Pear",
+        "name": "Streptocycline Antibacterial",
+        "type": "supplement",
+        "disease": "Fire Blight (Bacterial Infection)",
+        "search_term": "Streptocycline for plants",
+        "image_url": "/static/images/supplements/s12.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Kiwi",
+        "name": "Humic Acid Liquid Fertilizer",
+        "type": "fertilizer",
+        "disease": "Poor Soil Absorption & Root Health",
+        "search_term": "Humic Acid Liquid Fertilizer",
+        "image_url": "/static/images/supplements/s13.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Blueberry",
+        "name": "Ammonium Sulphate",
+        "type": "fertilizer",
+        "disease": "High Soil pH & Nitrogen Deficiency",
+        "search_term": "Ammonium Sulphate Fertilizer",
+        "image_url": "/static/images/supplements/s14.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Melon",
+        "name": "Multiplex Kranti Micronutrient",
+        "type": "fertilizer",
+        "disease": "Poor Fruit Setting & Yield",
+        "search_term": "Multiplex Kranti",
+        "image_url": "/static/images/supplements/s15.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Avocado",
+        "name": "Phosphite Systemic Fungicide",
+        "type": "supplement",
+        "disease": "Phytophthora Root Rot",
+        "search_term": "Phosphite Fungicide",
+        "image_url": "/static/images/supplements/s16.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Coconut",
+        "name": "Borax 20% (Boron Micronutrient)",
+        "type": "fertilizer",
+        "disease": "Premature Nut Drop & Crown Choking",
+        "search_term": "Boron Fertilizer for Plants",
+        "image_url": "/static/images/supplements/s17.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Vanilla",
+        "name": "Trichoderma Viride Bio-Fungicide",
+        "type": "supplement",
+        "disease": "Fusarium Wilt & Stem Rot",
+        "search_term": "Trichoderma Viride Powder",
+        "image_url": "/static/images/supplements/s18.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Tamarillo",
+        "name": "Neem Cake Powder",
+        "type": "fertilizer",
+        "disease": "Root Knot Nematodes",
+        "search_term": "Neem Cake Fertilizer",
+        "image_url": "/static/images/supplements/s19.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Blackberry",
+        "name": "NPK 19-19-19 Water Soluble",
+        "type": "fertilizer",
+        "disease": "General Nutritional Deficiency",
+        "search_term": "NPK 19 19 19 Fertilizer",
+        "image_url": "/static/images/supplements/s20.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Raspberry",
+        "name": "Chelated Iron (Fe-EDTA) 12%",
+        "type": "fertilizer",
+        "disease": "Iron Chlorosis (Pale Leaves)",
+        "search_term": "Chelated Iron Fertilizer",
+        "image_url": "/static/images/supplements/s21.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Lime",
+        "name": "Urea 46% Nitrogen Fertilizer",
+        "type": "fertilizer",
+        "disease": "Stunted Vegetative Growth",
+        "search_term": "Urea Fertilizer for Plants",
+        "image_url": "/static/images/supplements/s22.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Tangerine",
+        "name": "Zinc Sulphate 33%",
+        "type": "fertilizer",
+        "disease": "Mottle Leaf & Small Leaves",
+        "search_term": "Zinc Sulphate Fertilizer",
+        "image_url": "/static/images/supplements/s23.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Papaya",
+        "name": "Copper Hydroxide Fungicide",
+        "type": "supplement",
+        "disease": "Black Spot & Ring Spot Virus Vector",
+        "search_term": "Copper Hydroxide Fungicide",
+        "image_url": "/static/images/supplements/s24.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Cantaloupe",
+        "name": "Chlorothalonil 75% WP",
+        "type": "supplement",
+        "disease": "Powdery Mildew & Vine Decline",
+        "search_term": "Chlorothalonil Fungicide",
+        "image_url": "/static/images/supplements/s25.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Apricot",
+        "name": "Thiophanate Methyl 70% WP",
+        "type": "supplement",
+        "disease": "Brown Rot & Blossom Blight",
+        "search_term": "Thiophanate Methyl Fungicide",
+        "image_url": "/static/images/supplements/s26.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Plum",
+        "name": "Dimethoate 30% EC",
+        "type": "supplement",
+        "disease": "Plum Fruit Borer & Aphids",
+        "search_term": "Dimethoate Insecticide",
+        "image_url": "/static/images/supplements/s27.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Pomegranate",
+        "name": "Bayer Nativo Fungicide",
+        "type": "supplement",
+        "disease": "Fruit Spots & Anthracnose",
+        "search_term": "Bayer Nativo",
+        "image_url": "/static/images/supplements/s28.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Fig",
+        "name": "Premium Vermicompost",
+        "type": "fertilizer",
+        "disease": "Poor Soil Structure & Organic Deficit",
+        "search_term": "Organic Vermicompost for Plants",
+        "image_url": "/static/images/supplements/s29.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Date",
+        "name": "NPK 10-26-26 Complex Fertilizer",
+        "type": "fertilizer",
+        "disease": "Delayed Fruiting",
+        "search_term": "NPK 10 26 26 Fertilizer",
+        "image_url": "/static/images/supplements/s30.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Guava",
+        "name": "Fruit Fly Pheromone Trap",
+        "type": "supplement",
+        "disease": "Guava Fruit Fly Maggots",
+        "search_term": "Fruit Fly Trap for Guava",
+        "image_url": "/static/images/supplements/s31.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Dragonfruit",
+        "name": "Calcium Nitrate Fertilizer",
+        "type": "fertilizer",
+        "disease": "Flower Drop & Poor Fruit Set",
+        "search_term": "Calcium Nitrate Fertilizer",
+        "image_url": "/static/images/supplements/s32.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Currant",
+        "name": "Potassium Sulphate (SOP)",
+        "type": "fertilizer",
+        "disease": "Low Sugar Content in Berries",
+        "search_term": "Potassium Sulphate Fertilizer",
+        "image_url": "/static/images/supplements/s33.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Persimmon",
+        "name": "Bio-Potash (Organic K)",
+        "type": "fertilizer",
+        "disease": "Uneven Ripening",
+        "search_term": "Bio Potash Fertilizer",
+        "image_url": "/static/images/supplements/s34.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Lychee",
+        "name": "Gibberellic Acid 0.001% L",
+        "type": "supplement",
+        "disease": "Poor Fruit Set & Cracking",
+        "search_term": "Gibberellic Acid Plant Growth",
+        "image_url": "/static/images/supplements/s35.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Grapefruit",
+        "name": "Citrus Special Micronutrient Blend",
+        "type": "fertilizer",
+        "disease": "Multi-Nutrient Imbalance",
+        "search_term": "Citrus Micronutrient Fertilizer",
+        "image_url": "/static/images/supplements/s36.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Passion",
+        "name": "Seaweed Extract Granules",
+        "type": "fertilizer",
+        "disease": "Weak Vine Growth",
+        "search_term": "Seaweed Extract Granules",
+        "image_url": "/static/images/supplements/s37.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Honeydew",
+        "name": "Abamectin 1.8% EC",
+        "type": "supplement",
+        "disease": "Leaf Miners & Mites",
+        "search_term": "Abamectin Insecticide",
+        "image_url": "/static/images/supplements/s38.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Cranberry",
+        "name": "Azoxystrobin 23% SC",
+        "type": "supplement",
+        "disease": "Cranberry Fruit Rot",
+        "search_term": "Azoxystrobin Fungicide",
+        "image_url": "/static/images/supplements/s39.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Green Apple",
+        "name": "Captan 50% WP",
+        "type": "supplement",
+        "disease": "Bitter Rot & Black Pox",
+        "search_term": "Captan Fungicide",
+        "image_url": "/static/images/supplements/s40.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Kumquat",
+        "name": "Mustard Cake Powder",
+        "type": "fertilizer",
+        "disease": "Lack of Organic Vigour",
+        "search_term": "Mustard Cake Powder Fertilizer",
+        "image_url": "/static/images/supplements/s41.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Elderberry",
+        "name": "Liquid Kelp Extract",
+        "type": "fertilizer",
+        "disease": "Heat & Transplant Stress",
+        "search_term": "Liquid Kelp Fertilizer",
+        "image_url": "/static/images/supplements/s42.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Gooseberry",
+        "name": "Syngenta Ridomil Gold",
+        "type": "supplement",
+        "disease": "Amla Rust",
+        "search_term": "Ridomil Gold Fungicide",
+        "image_url": "/static/images/supplements/s43.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Jackfruit",
+        "name": "Bordeaux Mixture (Copper Fungicide)",
+        "type": "supplement",
+        "disease": "Pink Disease & Dieback",
+        "search_term": "Bordeaux Mixture Fungicide",
+        "image_url": "/static/images/supplements/s44.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Durian",
+        "name": "Fosetyl-Al Systemic Fungicide",
+        "type": "supplement",
+        "disease": "Phytophthora Patch Canker",
+        "search_term": "Fosetyl Al Fungicide",
+        "image_url": "/static/images/supplements/s45.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Mulberry",
+        "name": "PROM (Phosphate Rich Organic Manure)",
+        "type": "fertilizer",
+        "disease": "Low Leaf Yield",
+        "search_term": "PROM Fertilizer",
+        "image_url": "/static/images/supplements/s46.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Rambutan",
+        "name": "YaraMila Complex Fertilizer",
+        "type": "fertilizer",
+        "disease": "Poor Fruit Development",
+        "search_term": "YaraMila Complex",
+        "image_url": "/static/images/supplements/s47.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Pomelo",
+        "name": "Magnesium Sulphate Hexahydrate",
+        "type": "fertilizer",
+        "disease": "Magnesium Deficiency",
+        "search_term": "Magnesium Sulphate Hexahydrate Fertilizer",
+        "image_url": "/static/images/supplements/s48.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Boysenberry",
+        "name": "Organic Blood Meal",
+        "type": "fertilizer",
+        "disease": "Severe Nitrogen Shortage",
+        "search_term": "Blood Meal Fertilizer",
+        "image_url": "/static/images/supplements/s49.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Citron",
+        "name": "Aries Chelamin",
+        "type": "fertilizer",
+        "disease": "Severe Zinc Deficiency",
+        "search_term": "Aries Chelamin Spray",
+        "image_url": "/static/images/supplements/s50.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Starfruit",
+        "name": "NPK 20-20-20 All Purpose",
+        "type": "fertilizer",
+        "disease": "Unbalanced Canopy Growth",
+        "search_term": "NPK 20 20 20 Fertilizer",
+        "image_url": "/static/images/supplements/s51.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Quince",
+        "name": "Myclobutanil Fungicide",
+        "type": "supplement",
+        "disease": "Quince Rust",
+        "search_term": "Myclobutanil Fungicide",
+        "image_url": "/static/images/supplements/s52.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Guana",
+        "name": "Systemic Imidacloprid",
+        "type": "supplement",
+        "disease": "Mealybugs & Scale Insects",
+        "search_term": "Systemic Insecticide Imidacloprid",
+        "image_url": "/static/images/supplements/s53.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Tomato",
+        "name": "Aries Plantomycin",
+        "type": "supplement",
+        "disease": "Bacterial Wilt & Canker",
+        "search_term": "Plantomycin Bactericide",
+        "image_url": "/static/images/supplements/s54.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Potato",
+        "name": "Mancozeb + Metalaxyl WP",
+        "type": "supplement",
+        "disease": "Late Blight of Potato",
+        "search_term": "Metalaxyl Mancozeb Fungicide",
+        "image_url": "/static/images/supplements/s55.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Onion",
+        "name": "Lambda Cyhalothrin 5% EC",
+        "type": "supplement",
+        "disease": "Onion Thrips",
+        "search_term": "Lambda Cyhalothrin Insecticide",
+        "image_url": "/static/images/supplements/s56.jpg",
+        "buy_link": ""
+    },
+    {
+        "fruit": "Chilli",
+        "name": "Diafenthiuron 50% WP",
+        "type": "supplement",
+        "disease": "Whiteflies & Leaf Curl Virus",
+        "search_term": "Diafenthiuron Insecticide",
+        "image_url": "/static/images/supplements/s57.jpg",
+        "buy_link": ""
+    }
+]

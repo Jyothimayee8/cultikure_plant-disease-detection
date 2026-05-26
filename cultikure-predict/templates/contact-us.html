@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+{% block pagetitle %}Contact Us — CultiKure{% endblock %}
+
+{% block body %}
+<style>
+    .contact-section { padding: 60px 0 80px; }
+
+    .contact-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 48px;
+        box-shadow: var(--shadow-md);
+        max-width: 560px;
+        margin: 0 auto;
+    }
+
+    .contact-input {
+        width: 100%;
+        padding: 13px 16px;
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.93rem;
+        color: #1f2937;
+        background: white;
+        outline: none;
+        transition: all 0.2s;
+        margin-bottom: 16px;
+    }
+
+    .contact-input:focus {
+        border-color: var(--green-light);
+        box-shadow: 0 0 0 3px rgba(45,158,87,0.1);
+    }
+
+    textarea.contact-input { resize: vertical; min-height: 130px; }
+
+    .contact-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--green-deep);
+        display: block;
+        margin-bottom: 7px;
+    }
+
+    .contact-info-box {
+        background: var(--cream);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        height: 100%;
+    }
+
+    .contact-info-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem;
+        color: var(--green-deep);
+        margin-bottom: 20px;
+    }
+
+    .contact-info-item {
+        display: flex;
+        gap: 14px;
+        margin-bottom: 20px;
+        align-items: flex-start;
+    }
+
+    .contact-info-icon {
+        width: 40px;
+        height: 40px;
+        background: rgba(45,158,87,0.12);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .contact-info-label {
+        font-size: 0.8rem;
+        color: var(--muted);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 3px;
+    }
+
+    .contact-info-value {
+        font-size: 0.92rem;
+        color: var(--green-deep);
+        font-weight: 500;
+    }
+</style>
+
+<div class="contact-section">
+    <div class="container">
+        <div class="page-header">
+            <div class="tag-pill mb-3">📞 Get in Touch</div>
+            <h1 class="page-title">Contact Us</h1>
+            <p class="page-subtitle">Have a question or suggestion? We're happy to help. Reach out and we'll respond within 24 hours.</p>
+        </div>
+
+        <div class="row g-5 justify-content-center">
+            <div class="col-lg-7">
+                <div class="contact-card">
+                    <h2 style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--green-deep);margin-bottom:24px;">Send a Message</h2>
+
+                    <form action="{{ url_for('contact') }}" method="POST" novalidate>
+                        <label class="contact-label">Full Name</label>
+                        <input
+                            type="text"
+                            name="name"
+                            class="contact-input"
+                            placeholder="John Doe"
+                            value="{{ name or '' }}"
+                            required>
+
+                        <label class="contact-label">Email Address</label>
+                        <input
+                            type="email"
+                            name="email"
+                            class="contact-input"
+                            placeholder="john@example.com"
+                            value="{{ email or (user.email if user else '') }}"
+                            required>
+
+                        <label class="contact-label">Subject</label>
+                        <input
+                            type="text"
+                            name="subject"
+                            class="contact-input"
+                            placeholder="What's this about?"
+                            value="{{ subject or '' }}"
+                            required>
+
+                        <label class="contact-label">Message</label>
+                        <textarea
+                            name="message"
+                            class="contact-input"
+                            placeholder="Tell us how we can help..."
+                            required>{{ message or '' }}</textarea>
+
+                        <button type="submit" class="btn-primary-green"
+                                style="width:100%;justify-content:center;">
+                            <i class="fa fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="contact-info-box">
+                    <div class="contact-info-title">Our Information</div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">📧</div>
+                        <div>
+                            <div class="contact-info-label">Email</div>
+                            <div class="contact-info-value">support@cultikure.com</div>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">📍</div>
+                        <div>
+                            <div class="contact-info-label">Location</div>
+                            <div class="contact-info-value">India</div>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">⏰</div>
+                        <div>
+                            <div class="contact-info-label">Response Time</div>
+                            <div class="contact-info-value">Within 24 hours</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:24px;padding-top:24px;border-top:1px solid var(--border);">
+                        <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:var(--green-deep);margin-bottom:12px;">Quick Links</div>
+                        <div style="display:flex;flex-direction:column;gap:8px;">
+                            <a href="/index" style="color:var(--green-mid);text-decoration:none;font-size:0.88rem;font-weight:500;">🔬 Try AI Engine</a>
+                            <a href="/market" style="color:var(--green-mid);text-decoration:none;font-size:0.88rem;font-weight:500;">🛒 Supplement Market</a>
+                            <a href="/register" style="color:var(--green-mid);text-decoration:none;font-size:0.88rem;font-weight:500;">🌱 Create Account</a>
+                            <a href="/login" style="color:var(--green-mid);text-decoration:none;font-size:0.88rem;font-weight:500;">🔑 Login</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

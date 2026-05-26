@@ -1,0 +1,877 @@
+{% extends 'base.html' %}
+{% block pagetitle %}CultiKure — AI Plant Disease Detection{% endblock %}
+
+{% block body %}
+
+<style>
+
+    /* ───────────────── HERO SECTION ───────────────── */
+
+    .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 80px 0;
+        background: #0b150f;
+        color: white;
+    }
+
+    .hero-slider-container {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+    }
+
+    .hero-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        background-size: cover;
+        background-position: center;
+        transition: opacity 1.2s ease;
+    }
+
+    .hero-slide.active {
+        opacity: 1;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        inset: 0;
+
+        background: linear-gradient(
+            135deg,
+            rgba(11, 21, 15, 0.94),
+            rgba(8, 12, 10, 0.88)
+        );
+
+        z-index: 1;
+    }
+
+    .hero .container {
+        position: relative;
+        z-index: 2;
+    }
+
+    /* ───────────────── HERO TEXT ───────────────── */
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+
+        padding: 8px 15px;
+
+        border-radius: 999px;
+
+        background: rgba(74,222,128,0.12);
+
+        border: 1px solid rgba(74,222,128,0.22);
+
+        color: #86efac;
+
+        font-size: 0.76rem;
+        font-weight: 700;
+
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+
+        margin-bottom: 22px;
+    }
+
+    .dot-green {
+        width: 8px;
+        height: 8px;
+
+        border-radius: 50%;
+
+        background: #22c55e;
+
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0%,100% {
+            box-shadow: 0 0 0 0 rgba(34,197,94,0.4);
+        }
+
+        50% {
+            box-shadow: 0 0 0 7px rgba(34,197,94,0);
+        }
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+
+        margin-bottom: 22px;
+    }
+
+    .hero-title span {
+        color: #4ade80;
+    }
+
+    .hero-desc {
+        max-width: 530px;
+
+        color: #a1a1aa;
+
+        font-size: 1.04rem;
+        line-height: 1.7;
+
+        margin-bottom: 34px;
+    }
+
+    /* ───────────────── BUTTONS ───────────────── */
+
+    .hero-cta {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+
+        margin-bottom: 38px;
+    }
+
+    .btn-primary-green {
+        padding: 13px 25px;
+
+        border-radius: 12px;
+
+        background: #4ade80;
+
+        color: #07130b;
+
+        font-weight: 700;
+        text-decoration: none;
+
+        transition: 0.3s ease;
+    }
+
+    .btn-primary-green:hover {
+        transform: translateY(-2px);
+
+        background: #67f29b;
+    }
+
+    .btn-outline-green {
+        padding: 13px 25px;
+
+        border-radius: 12px;
+
+        border: 1px solid rgba(255,255,255,0.15);
+
+        color: white;
+        text-decoration: none;
+
+        transition: 0.3s ease;
+    }
+
+    .btn-outline-green:hover {
+        background: rgba(255,255,255,0.06);
+    }
+
+    /* ───────────────── STATS ───────────────── */
+
+    .hero-stats {
+        display: flex;
+        gap: 38px;
+
+        padding-top: 28px;
+
+        border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat-num {
+        font-size: 1.8rem;
+        font-weight: 700;
+
+        color: white;
+    }
+
+    .stat-label {
+        margin-top: 5px;
+
+        color: #6b7280;
+
+        font-size: 0.84rem;
+    }
+
+    /* ───────────────── SLIDESHOW ───────────────── */
+
+    .hero-visual-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .interactive-slideshow {
+        position: relative;
+
+        width: 100%;
+        max-width: 560px;
+        height: 430px;
+
+        overflow: hidden;
+        border-radius: 24px;
+
+        background: #0d120f;
+
+        border: 1px solid rgba(74,222,128,0.35);
+
+        box-shadow:
+            0 0 45px rgba(74,222,128,0.15),
+            0 30px 60px rgba(0,0,0,0.7);
+    }
+
+    /* ───────────────── TOP BADGE ───────────────── */
+
+    .process-badge {
+        position: absolute;
+
+        top: 18px;
+        left: 18px;
+
+        z-index: 30;
+
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+
+        padding: 8px 14px;
+
+        border-radius: 999px;
+
+        background: rgba(10,15,12,0.72);
+
+        backdrop-filter: blur(14px);
+
+        border: 1px solid rgba(255,255,255,0.08);
+
+        color: #d1fae5;
+
+        font-size: 0.74rem;
+        font-weight: 700;
+
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+    }
+
+    .live-dot {
+        width: 8px;
+        height: 8px;
+
+        border-radius: 50%;
+
+        background: #4ade80;
+
+        box-shadow:
+            0 0 10px rgba(74,222,128,0.9);
+    }
+
+    /* ───────────────── SLIDES ───────────────── */
+
+    .slideshow-viewport {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+
+    .show-slide {
+        position: absolute;
+        inset: 0;
+
+        opacity: 0;
+
+        transition: opacity 0.8s ease;
+    }
+
+    .show-slide.active {
+        opacity: 1;
+        z-index: 2;
+    }
+
+    .show-slide img {
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+    }
+
+    /* ───────────────── GLASS BOX ───────────────── */
+
+    /* ───────────────── MOVE TEXT BOX TO BOTTOM ───────────────── */
+
+.slide-caption {
+    position: absolute;
+
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+
+    padding: 14px 16px;
+
+    border-radius: 14px;
+
+    background: rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.35);
+
+    z-index: 20;
+}
+
+/* Smaller Step Badge */
+
+.mini-step {
+    display: inline-block;
+
+    margin-bottom: 6px;
+
+    padding: 3px 8px;
+
+    border-radius: 999px;
+
+    background: rgba(74,222,128,0.14);
+
+    border: 1px solid rgba(74,222,128,0.2);
+
+    color: #86efac;
+
+    font-size: 0.58rem;
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+
+    text-transform: uppercase;
+}
+
+/* Smaller Heading */
+
+.slide-caption h4 {
+    margin: 0 0 5px;
+
+    font-size: 0.88rem;
+    font-weight: 700;
+
+    color: rgb(255, 255, 255);
+
+    line-height: 1.3;
+}
+
+/* Smaller Paragraph */
+
+.slide-caption p {
+    margin: 0;
+
+    font-size: 0.74rem;
+    line-height: 1.45;
+
+    color: rgba(255,255,255,0.78);
+}
+
+    /* ───────────────── DOTS ───────────────── */
+
+    .slide-dots {
+        position: absolute;
+
+        top: 50%;
+        right: 18px;
+
+        transform: translateY(-50%);
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 12px;
+
+        z-index: 30;
+    }
+
+    .dot {
+        width: 9px;
+        height: 9px;
+
+        border-radius: 50%;
+
+        background: rgba(255,255,255,0.35);
+
+        cursor: pointer;
+
+        transition: all 0.3s ease;
+    }
+
+    .dot.active {
+        background: #4ade80;
+
+        transform: scale(1.5);
+
+        box-shadow:
+            0 0 14px rgba(74,222,128,0.8);
+    }
+
+    /* ───────────────── FEATURES ───────────────── */
+
+    .features {
+        padding: 80px 0;
+        background: white;
+    }
+
+    .feature-card {
+        height: 100%;
+
+        padding: 28px 24px;
+
+        border-radius: 18px;
+
+        background: white;
+
+        border: 1px solid #e5ebe6;
+
+        transition: 0.3s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+
+        box-shadow: 0 10px 28px rgba(0,0,0,0.06);
+    }
+
+    .feature-icon {
+        font-size: 28px;
+
+        margin-bottom: 15px;
+    }
+
+    .feature-title {
+        margin-bottom: 10px;
+
+        color: #111827;
+
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+
+    .feature-desc {
+        color: #4b5563;
+
+        font-size: 0.92rem;
+        line-height: 1.7;
+    }
+
+    /* ───────────────── RESPONSIVE ───────────────── */
+
+    @media (max-width: 991px) {
+
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .hero-title {
+            font-size: 2.7rem;
+        }
+
+        .hero-desc {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta,
+        .hero-stats {
+            justify-content: center;
+        }
+
+        .hero-visual-wrapper {
+            margin-top: 45px;
+        }
+
+        .interactive-slideshow {
+            height: 390px;
+        }
+
+        .slide-dots {
+            flex-direction: row;
+
+            top: auto;
+            bottom: 18px;
+            right: 50%;
+
+            transform: translateX(50%);
+        }
+
+        .slide-caption {
+            bottom: 58px;
+        }
+    }
+
+</style>
+
+<!-- ───────────────── HERO SECTION ───────────────── -->
+
+<section class="hero">
+
+    <!-- Background Slider -->
+
+    <div class="hero-slider-container">
+
+        <div class="hero-slide active"
+            style="background-image:url('https://images.unsplash.com/photo-1592417817098-8f3d6eb18865?auto=format&fit=crop&q=80&w=1200');">
+        </div>
+
+        <div class="hero-slide"
+            style="background-image:url('https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&q=80&w=1200');">
+        </div>
+
+        <div class="hero-slide"
+            style="background-image:url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&q=80&w=1200');">
+        </div>
+
+        <div class="hero-overlay"></div>
+
+    </div>
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <!-- LEFT SIDE -->
+
+            <div class="col-lg-6">
+
+                <div class="hero-badge">
+                    <div class="dot-green"></div>
+                    AI Powered Crop Care
+                </div>
+
+                <h1 class="hero-title">
+                    Detect Plant
+                    <br>
+                    <span>Diseases</span>
+                    <br>
+                    Instantly
+                </h1>
+
+                <p class="hero-desc">
+                    Upload crop images and get instant disease detection,
+                    treatment suggestions, and farming guidance powered by AI.
+                </p>
+
+                <div class="hero-cta">
+
+                    <a href="/index" class="btn-primary-green">
+                        Analyze Plant
+                    </a>
+
+                    <a href="/market" class="btn-outline-green">
+                        Explore Marketplace
+                    </a>
+
+                </div>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <div class="stat-num">95%</div>
+                        <div class="stat-label">
+                            Detection Accuracy
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="stat-num">39+</div>
+                        <div class="stat-label">
+                            Disease Categories
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="stat-num">500+</div>
+                        <div class="stat-label">
+                            Farmers Supported
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+
+            <div class="col-lg-6">
+
+                <div class="hero-visual-wrapper">
+
+                    <div class="interactive-slideshow">
+
+                        <!-- TOP BADGE -->
+
+                        <div class="process-badge">
+                            <span class="live-dot"></span>
+                            Simple 5 Step Process
+                        </div>
+
+                        <div class="slideshow-viewport">
+
+                            <!-- STEP 1 -->
+
+                        <div class="show-slide active"
+                            data-step="Step 1"
+                            data-title="Open the CultiKure App"
+                            data-caption="Farmers open the CultiKure app on their mobile phone or computer directly from the field.">
+
+                            <img src="{{ url_for('static', filename='images/p1.png') }}" alt="Open App">
+                        </div>
+
+                        <!-- STEP 2 -->
+
+                        <div class="show-slide"
+                            data-step="Step 2"
+                            data-title="Take a Leaf Photo"
+                            data-caption="Capture a clear photo of the affected plant leaf so the system can check for diseases.">
+
+                            <img src="{{ url_for('static', filename='images/p2.png') }}" alt="Take Photo">
+                        </div>
+
+                        <!-- STEP 3 -->
+
+                        <div class="show-slide"
+                            data-step="Step 3"
+                            data-title="Upload the Photo"
+                            data-caption="Upload the leaf image using the simple Analyze Plant button inside the application.">
+
+                            <img src="{{ url_for('static', filename='images/p3.png') }}" alt="Upload Photo">
+                        </div>
+
+                        <!-- STEP 4 -->
+
+                        <div class="show-slide"
+                            data-step="Step 4"
+                            data-title="AI Checks the Disease"
+                            data-caption="CultiKure scans the plant image and quickly identifies the disease affecting the crop.">
+
+                            <img src="{{ url_for('static', filename='images/p4.png') }}" alt="AI Detection">
+                        </div>
+
+                        <!-- STEP 5 -->
+
+                        <div class="show-slide"
+                            data-step="Step 5"
+                            data-title="Get Treatment Suggestions"
+                            data-caption="Farmers receive disease solutions, care tips, and recommended products to protect the crop.">
+
+                            <img src="{{ url_for('static', filename='images/p5.jpg') }}" alt="Treatment">
+                        </div>
+
+                    
+                            <!-- GLASS BOX -->
+
+                            <div class="slide-caption">
+
+                                <div class="mini-step" id="dynamic-step">
+                                    Step 1
+                                </div>
+
+                                <h4 id="dynamic-caption-title">
+                                    Open the CultiKure App
+                                </h4>
+
+                                <p id="dynamic-caption-text">
+                                    Farmers open the CultiKure app on their
+                                    mobile phone or computer directly from the field.
+                                </p>
+
+                            </div>
+
+                        </div>
+                    </div>
+                        <!-- DOTS -->
+
+                        <div class="slide-dots">
+
+                            <div class="dot active"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ───────────────── FEATURES ───────────────── -->
+
+<section class="features">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 style="font-size:2.2rem;font-weight:700;color:#111827;">
+                Everything You Need For Healthier Crops
+            </h2>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">🔬</div>
+
+                    <div class="feature-title">
+                        Smart Disease Detection
+                    </div>
+
+                    <div class="feature-desc">
+                        Upload crop images and detect diseases instantly using AI technology.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">⚡</div>
+
+                    <div class="feature-title">
+                        Instant Results
+                    </div>
+
+                    <div class="feature-desc">
+                        Get disease predictions, treatment tips, and crop guidance within seconds.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">🛒</div>
+
+                    <div class="feature-title">
+                        Farming Marketplace
+                    </div>
+
+                    <div class="feature-desc">
+                        Buy fertilizers, supplements, and crop protection products directly.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ───────────────── JAVASCRIPT ───────────────── -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* Background Slider */
+
+    const bgSlides = document.querySelectorAll(".hero-slide");
+
+    let currentBg = 0;
+
+    setInterval(() => {
+
+        bgSlides[currentBg].classList.remove("active");
+
+        currentBg = (currentBg + 1) % bgSlides.length;
+
+        bgSlides[currentBg].classList.add("active");
+
+    }, 5000);
+
+
+    /* Main Slideshow */
+
+    const slides = document.querySelectorAll(".show-slide");
+
+    const dots = document.querySelectorAll(".dot");
+
+    const step = document.getElementById("dynamic-step");
+
+    const title = document.getElementById("dynamic-caption-title");
+
+    const caption = document.getElementById("dynamic-caption-text");
+
+    let current = 0;
+
+    function changeSlide(index) {
+
+        slides[current].classList.remove("active");
+
+        dots[current].classList.remove("active");
+
+        current = index;
+
+        slides[current].classList.add("active");
+
+        dots[current].classList.add("active");
+
+        step.textContent =
+            slides[current].getAttribute("data-step");
+
+        title.textContent =
+            slides[current].getAttribute("data-title");
+
+        caption.textContent =
+            slides[current].getAttribute("data-caption");
+    }
+
+    /* Auto Slide */
+
+    setInterval(() => {
+
+        let next = (current + 1) % slides.length;
+
+        changeSlide(next);
+
+    }, 4000);
+
+    /* Dot Navigation */
+
+    dots.forEach((dot, index) => {
+
+        dot.addEventListener("click", () => {
+
+            changeSlide(index);
+
+        });
+
+    });
+
+});
+
+</script>
+
+{% endblock %}
